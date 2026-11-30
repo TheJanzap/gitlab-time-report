@@ -129,9 +129,9 @@ impl BurndownOptions {
             ));
         }
 
-        if hours_per_person == 0.0 {
+        if hours_per_person <= 0.0 {
             return Err(ChartSettingError::InvalidInputData(
-                "Hours per Person cannot be 0".to_string(),
+                "Hours per Person must be larger than 0".to_string(),
             ));
         }
 
@@ -163,7 +163,7 @@ pub enum ChartSettingError {
     #[error("Could not create chart: {0}")]
     CharmingError(#[from] charming::EchartsError),
     /// The chart input values failed validation.
-    #[error("Invalid input data: {0}")]
+    #[error("Invalid input data for chart settings: {0}")]
     InvalidInputData(String),
 }
 
@@ -291,16 +291,23 @@ mod tests {
 
     #[test]
     fn burndownoptions_new_returns_err_with_invalid_hours_per_person() {
+        const INVALID_VALUES: [(f32, &str); 2] = [
+            (0.0, "Should not allow zero hours per person"),
+            (-7.2, "Should not allow negative hours per person"),
+        ];
+
         let time_logs = get_time_logs();
-        let chart_options =
-            BurndownOptions::new(&time_logs, WEEKS_PER_SPRINT_DEFAULT, SPRINTS, 0.0);
-        let result = chart_options;
-        assert!(result.is_err());
-        assert_matches!(
-            result.unwrap_err(),
-            ChartSettingError::InvalidInputData(_),
-            "Should not allow zero hours per person"
-        );
+        for (hours, assert_message) in INVALID_VALUES {
+            let chart_options =
+                BurndownOptions::new(&time_logs, WEEKS_PER_SPRINT_DEFAULT, SPRINTS, hours);
+            let result = chart_options;
+            assert!(result.is_err());
+            assert_matches!(
+                result.unwrap_err(),
+                ChartSettingError::InvalidInputData(_),
+                "{assert_message}"
+            );
+        }
     }
 
     #[test]
