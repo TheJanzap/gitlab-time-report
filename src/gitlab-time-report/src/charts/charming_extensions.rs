@@ -137,7 +137,12 @@ impl ChartExt for Chart {
     /// Creates a new chart with default settings
     fn with_defaults(title: &str) -> Chart {
         Chart::new()
-            .title(component::Title::new().text(title).left("center"))
+            .title(
+                component::Title::new()
+                    .text(title)
+                    .left("center")
+                    .top("1.1rem"),
+            )
             .tooltip(
                 Tooltip::new()
                     .trigger(element::Trigger::Item)
@@ -175,6 +180,7 @@ impl ChartExt for Chart {
             Toolbox::new()
                 .orient(Orient::Vertical)
                 .top("center")
+                .right("-15px")
                 .feature(feature),
         )
     }
