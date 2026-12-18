@@ -6,7 +6,7 @@ default-members = ["src/gitlab-time-report-cli"]
 [workspace.package]
 version = "1.5.0"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.98.1"
 license = "GPL-3.0-or-later"
 repository = "https://gitlab.com/gitlab-time-report/gitlab-time-report"
 keywords = ["gitlab", "project-management", "time-tracking"]
