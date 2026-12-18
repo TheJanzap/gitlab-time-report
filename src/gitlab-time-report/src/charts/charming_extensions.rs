@@ -287,14 +287,12 @@ impl ChartExt for Chart {
             .theme(load_theme(custom_theme))
             .render(self)?;
 
-        // Workaround to inject theme into HTML due to upstream bug.
-        html = html.replace("'chart'))", "'chart'), echartsTheme)");
+        // Inject setColorTheme() from the dashboard and add a fallback for viewing the individual HTML chart files
+        html = html.replace("'chart'), \"\"", "'chart'), echartsTheme");
         let theme_name = match custom_theme {
             Some(_) => "'custom'",
             None => "''",
         };
-
-        // Inject setColorTheme() from the dashboard and add a fallback for viewing the individual HTML chart files
         html = html.replace(
             r#"<script type="text/javascript">"#,
             &format!(
