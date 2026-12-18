@@ -284,7 +284,7 @@ impl ChartExt for Chart {
         custom_theme: Option<&str>,
     ) -> Result<String, ChartSettingError> {
         let mut html = charming::HtmlRenderer::new("Chart", width, height)
-            //.theme(load_theme(custom_theme)) // Broken in charming 0.6.0
+            .theme(load_theme(custom_theme))
             .render(self)?;
 
         // Workaround to inject theme into HTML due to upstream bug.
@@ -302,15 +302,6 @@ impl ChartExt for Chart {
             const echartsTheme = typeof setColorTheme === 'function' ? setColorTheme({theme_name}) : {theme_name};"
             ),
         );
-
-        // If no theme is specified, return here
-        let Some(theme) = custom_theme else {
-            return Ok(html);
-        };
-
-        // Inject the loader with the theme file contents into the HTML
-        let loader = include_str!("charming_theme_loader.js").replace("JSON", theme);
-        html = html.replace(r"'custom';", &format!("'custom';\n{loader}"));
 
         Ok(html)
     }
