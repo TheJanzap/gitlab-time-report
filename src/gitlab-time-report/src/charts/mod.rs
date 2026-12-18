@@ -502,7 +502,7 @@ mod tests {
 
         let time_logs = get_time_logs();
         let time_logs_per_milestone = filters::group_by_milestone(&time_logs).collect();
-        let expected_result = [
+        let expected_result = vec![
             Bar::with_defaults("None", vec![round_to_string(NONE_TIME, ROUNDING_PRECISION)]),
             Bar::with_defaults("M1", vec![round_to_string(M1_TIME, ROUNDING_PRECISION)]),
             Bar::with_defaults("M2", vec![round_to_string(M2_TIME, ROUNDING_PRECISION)]),

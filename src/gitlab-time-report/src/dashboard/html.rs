@@ -148,8 +148,7 @@ fn create_html_string(
     // Take the external script tags from the first chart and use them for all charts.
     let chart_external_script_tags = charts_js
         .first()
-        .map(|js| js.external_script_tags.clone())
-        .unwrap_or_default();
+        .map_or_default(|js| js.external_script_tags.clone());
 
     // Get the chart JS code from all charts and join them together.
     let chart_js_code = charts_js
